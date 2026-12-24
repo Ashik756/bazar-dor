@@ -93,7 +93,7 @@ export default function Navbar() {
               <Link
                 key={cat.id}
                 href={href}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-sm ${
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-sm ${
                   pathname === href ? "bg-green-700 text-white" : "hover:bg-green-50"
                 }`}
               >
