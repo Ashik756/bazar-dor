@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
         </Suspense>      
         <main>
           {children}
-          <Toaster></Toaster>
+          <Toaster  position="bottom-center" reverseOrder={false}></Toaster>
           </main>
         <Footer></Footer>
       </body>
