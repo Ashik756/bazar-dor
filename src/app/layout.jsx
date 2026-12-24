@@ -2,6 +2,7 @@ import { Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Suspense } from "react";
 
 
 const hindShiliguri = Hind_Siliguri({
@@ -21,7 +22,10 @@ export default function RootLayout({ children }) {
       className={`${hindShiliguri.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar></Navbar>
+        <Suspense fallback={null}> 
+            <Navbar></Navbar>
+        </Suspense>
+      
         <main>{children}</main>
         <Footer></Footer>
       </body>
