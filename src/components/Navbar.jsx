@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, LogOut, ShoppingCart, User } from "lucide-react";
@@ -52,9 +53,13 @@ export default function Navbar() {
         ) : user ? (
           <>
             <button popoverTarget="user-menu" className="flex cursor-pointer items-center gap-2">
-              <span className="grid h-6 w-9 place-items-center rounded-full bg-green-700 text-sm font-bold text-white">
-                {user.name?.[0] ?? user.email[0]}
-              </span>
+              {user.image ? (
+                <Image unoptimized width={32} height={32} src={user.image} alt="প্রোফাইল ছবি" referrerPolicy="no-referrer" className="size-8 rounded-full object-cover" />
+              ) : (
+                <span className="grid h-6 w-9 place-items-center rounded-full bg-green-700 text-sm font-bold text-white">
+                  {user.name?.[0] ?? user.email[0]}
+                </span>
+              )}
               <span className="hidden text-sm font-semibold sm:block">{user.name}</span>
               <ChevronDown size={14} />
             </button>

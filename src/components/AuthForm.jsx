@@ -14,7 +14,7 @@ export default function AuthForm({ isSignUp }) {
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).has("protected")) {
-      toast.error("পণ্যের বিস্তারিত দেখতে সাইন ইন করুন", { id: "protected" });
+      toast.error("এই পেজ দেখতে সাইন ইন করুন", { id: "protected" });
     }
   }, []);
 
