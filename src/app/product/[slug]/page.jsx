@@ -15,7 +15,6 @@ const average = (m) => (m.min + m.max) / 2;
 async function Details({ params }) {
   const { slug } = await params;
 
-  // protected route: লগইন না থাকলে সাইন ইন পেজে
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/signin?protected=1");
 
