@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Suspense } from "react";
+import { Toaster } from "react-hot-toast";
 
 
 const hindShiliguri = Hind_Siliguri({
@@ -24,9 +25,11 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <Suspense fallback={null}> 
             <Navbar></Navbar>
-        </Suspense>
-      
-        <main>{children}</main>
+        </Suspense>      
+        <main>
+          {children}
+          <Toaster></Toaster>
+          </main>
         <Footer></Footer>
       </body>
     </html>

@@ -4,10 +4,11 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, LogOut, ShoppingCart, User } from "lucide-react";
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 import PriceTicker from "./PriceTicker";
 
 const API = "https://openapi.programming-hero.com/api/bazardor/categories";
-const DEMO_USER = { name: "Ashikur Rahaman", email: "demo@example.com" };
 
 const subscribe = () => () => {};
 const getToday = () =>
@@ -16,7 +17,8 @@ const getToday = () =>
 export default function Navbar() {
   const pathname = usePathname();
   const today = useSyncExternalStore(subscribe, getToday, () => "");
-  const [user, setUser] = useState(DEMO_USER);
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
@@ -25,6 +27,12 @@ export default function Navbar() {
       .then(setCategories)
       .catch(console.error);
   }, []);
+
+  async function handleSignOut() {
+    const { error } = await authClient.signOut();
+    if (error) return toast.error("সাইন আউট করা যায়নি");
+    toast.success("সাইন আউট হয়েছে");
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-[#fafcfa] text-gray-900">
@@ -39,11 +47,13 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {user ? (
+        {isPending ? (
+          <div className="h-8 w-28 animate-pulse rounded-full bg-gray-200" />
+        ) : user ? (
           <>
             <button popoverTarget="user-menu" className="flex cursor-pointer items-center gap-2">
               <span className="grid h-6 w-9 place-items-center rounded-full bg-green-700 text-sm font-bold text-white">
-                {user.name[0]}
+                {user.name?.[0] ?? user.email[0]}
               </span>
               <span className="hidden text-sm font-semibold sm:block">{user.name}</span>
               <ChevronDown size={14} />
@@ -66,7 +76,7 @@ export default function Navbar() {
                 <User size={16} /> আমার প্রোফাইল
               </Link>
               <button
-                onClick={() => setUser(null)}
+                onClick={handleSignOut}
                 className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50"
               >
                 <LogOut size={16} /> সাইন আউট

@@ -1,5 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
 import { UNITS } from "@/components/ProductCard";
 
 const API = "https://openapi.programming-hero.com/api/bazardor/products";
@@ -12,7 +15,9 @@ const average = (m) => (m.min + m.max) / 2;
 async function Details({ params }) {
   const { slug } = await params;
 
-  // TODO: Better Auth seson check (protected route)
+  // protected route: লগইন না থাকলে সাইন ইন পেজে
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect("/signin?protected=1");
 
   const res = await fetch(`${API}?slug=${slug}`, { cache: "no-store" });
   if (!res.ok) throw new Error("তথ্য আনা যায়নি");

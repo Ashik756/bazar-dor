@@ -43,7 +43,7 @@ export default function PriceTicker() {
                         {p.change.dir === "up" ? (
                             <span className="text-red-600">▲ {bn(p.change.pct, 1)}%</span>
                         ) : p.change.dir === "down" ? (
-                            <span className="text-green-600">▼ {bn(p.change.pct, 1)}%</span>
+                            <span className="text-green-600">▼ {bn(Math.abs(p.change.pct), 1)}%</span>
                         ) : (
                             <span className="text-gray-400">— {bn(0, 1)}%</span>
                         )}
