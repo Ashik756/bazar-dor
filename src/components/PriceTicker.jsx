@@ -29,8 +29,6 @@ export default function PriceTicker() {
     return (
         <div className="overflow-hidden border-y border-gray-200 bg-white">
             <style>{`@keyframes ticker { to { transform: translateX(-50%); } }`}</style>
-
-            {/* তালিকা দুবার রাখা হয়েছে, তাই স্ক্রল কখনো ফাঁকা হয় না */}
             <div
                 className="flex w-max hover:[animation-play-state:paused]"
                 style={{ animation: `ticker ${products.length * 4}s linear infinite` }}

@@ -75,10 +75,10 @@ export default function Navbar() {
           </>
         ) : (
           <div className="flex items-center gap-2 text-sm font-semibold">
-            <Link href="/login" className="rounded-full px-4 py-2 hover:bg-gray-100">
+            <Link href="/signin" className="rounded-full px-4 py-2 hover:bg-gray-100">
               সাইন ইন
             </Link>
-            <Link href="/register" className="rounded-full bg-green-700 px-4 py-2 text-white">
+            <Link href="/signup" className="rounded-full bg-green-700 px-4 py-2 text-white">
               সাইন আপ
             </Link>
           </div>
