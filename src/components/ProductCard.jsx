@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const UNITS = { kg: "কেজি", litre: "লিটার", liter: "লিটার", dozen: "ডজন", piece: "পিস" };
+export const UNITS = { kg: "কেজি", litre: "লিটার", liter: "লিটার", dozen: "ডজন", piece: "পিস" };
 
 const BADGES = {
   up: { icon: "▲", color: "text-red-600" },
